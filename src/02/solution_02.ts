@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { benchmark } from "../benchmark.ts";
+import { mod } from "../utils.ts";
 
 function parseInput(fileName: string) {
   const input = readFileSync(path.join(import.meta.dirname, fileName), "utf8")
@@ -36,10 +37,6 @@ const mapping_reverse = {
   4: "b",
   5: "v",
 };
-
-function mod(n: number, m: number) {
-  return ((n % m) + m) % m;
-}
 
 const RING_SIZE = 6;
 
