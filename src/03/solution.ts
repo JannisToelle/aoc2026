@@ -43,7 +43,7 @@ function solve1() {
 }
 
 function solve2() {
-  for (const input of parseInput("example2.txt")) {
+  for (const input of parseInput("input.txt")) {
     const grid = input
       .split("\n")
       .map((arr) => arr.split(""))
@@ -133,7 +133,7 @@ function solve2() {
 
           for (let rotation = 1; rotation <= maxRotation; rotation++) {
             maxSize = gridSize - (column - rotation);
-            for (let size = 3; size <= maxSize; size++) {
+            for (let size = rotation + 2; size <= maxSize; size++) {
               const sizeOffset = size - 1;
               const isRotatedSquare =
                 // top right corner
